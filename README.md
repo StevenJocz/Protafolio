@@ -15,3 +15,5 @@ contenedor `portafolio-web` quede `healthy`.
 - Red: `backend` (Nginx Proxy Manager lo alcanza como `portafolio-web:80`)
 
 `Hoja_de_Vida_Steven_Espinal.pdf` es la hoja de vida (no se sirve en el sitio).
+
+Los cambios en `main` se publican solos en unos segundos.
