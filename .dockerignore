@@ -1,0 +1,8 @@
+.git
+.github
+deploy
+*.pdf
+*.md
+Dockerfile
+compose.yaml
+.dockerignore

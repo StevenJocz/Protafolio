@@ -1,0 +1,23 @@
+name: portafolio
+
+services:
+  portafolio-web:
+    build: .
+    container_name: portafolio-web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3320:80"
+    networks:
+      - default
+      - backend
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+networks:
+  backend:
+    external: true
+    name: backend

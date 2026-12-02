@@ -1,17 +1,209 @@
 <!doctype html>
-<html lang="en">
-
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hamilton Espinal</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steven Jocz — Desarrollador de Software</title>
+<meta name="description" content="Steven Jocz, desarrollador de software en Medellín. Aplicaciones web y de escritorio: portafolio y proyectos.">
+<meta name="theme-color" content="#0f172a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f172a; --s200:#e2e8f0; --s300:#cbd5e1; --s400:#94a3b8; --s500:#64748b;
+  --accent:#5eead4; --chip:rgba(45,212,191,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--s400);font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(94,234,212,.3);color:#fff}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--accent);color:#0f172a;padding:10px 16px;border-radius:0 0 6px 0;font-weight:600}
+.skip:focus{left:0}
+.spot{position:fixed;inset:0;z-index:30;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:48px 24px}
+@media(min-width:640px){.wrap{padding:64px 48px}}
+@media(min-width:768px){.wrap{padding:0 64px}}
+@media(min-width:1024px){.wrap{padding:0 96px;display:flex;justify-content:space-between;gap:16px}}
+
+/* header */
+@media(min-width:768px){header{padding-top:64px}}
+@media(min-width:1024px){header{position:sticky;top:0;display:flex;flex-direction:column;justify-content:space-between;width:48%;height:100vh;padding:96px 0}}
+h1{font-size:clamp(2.25rem,5vw,3rem);line-height:1.1;font-weight:700;letter-spacing:-.025em;color:var(--s200)}
+h2.role{margin-top:12px;font-size:1.25rem;font-weight:500;color:var(--s200);letter-spacing:-.01em}
+.tag{margin-top:16px;max-width:20rem;color:var(--s400)}
+nav.side{display:none;margin-top:64px}
+@media(min-width:1024px){nav.side{display:block}}
+nav.side ul{display:flex;flex-direction:column;gap:16px}
+nav.side a{display:flex;align-items:center;padding:8px 0;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s500)}
+nav.side .bar{display:block;height:1px;width:32px;margin-right:16px;background:var(--s500);transition:width .15s,background .15s}
+nav.side a:hover,nav.side a.on{color:var(--s200)}
+nav.side a:hover .bar,nav.side a.on .bar{width:64px;background:var(--s200)}
+.social{display:flex;align-items:center;gap:20px;margin-top:32px}
+@media(min-width:1024px){.social{margin-top:0}}
+.social a{display:block;color:var(--s400);transition:color .15s}
+.social a:hover{color:var(--s200)}
+.social svg{width:24px;height:24px;display:block;fill:currentColor}
+
+/* main */
+main{padding-top:96px}
+@media(min-width:1024px){main{width:52%;padding:96px 0}}
+section{margin-bottom:96px;scroll-margin-top:96px}
+@media(min-width:768px){section{margin-bottom:144px}}
+@media(min-width:1024px){section{margin-bottom:96px}}
+.sh{position:sticky;top:0;z-index:20;margin:0 -24px 16px;padding:20px 24px;width:calc(100% + 48px);background:rgba(15,23,42,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s200)}
+@media(min-width:640px){.sh{margin:0 -48px 16px;padding:20px 48px;width:calc(100% + 96px)}}
+@media(min-width:768px){.sh{margin:0 -64px 16px;padding:20px 64px;width:calc(100% + 128px)}}
+@media(min-width:1024px){.sh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}}
+.about p+p{margin-top:16px}
+.about b{font-weight:500;color:var(--s200)}
+.lnk{font-weight:500;color:var(--s200);position:relative}
+.lnk:hover,.lnk:focus-visible{color:var(--accent)}
+.lnk::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--accent);transition:width .25s}
+.lnk:hover::after,.lnk:focus-visible::after{width:100%}
+
+/* list items */
+.items{display:flex;flex-direction:column}
+.item{position:relative;display:grid;gap:16px;padding-bottom:48px;transition:opacity .2s}
+@media(min-width:640px){.item{grid-template-columns:repeat(8,1fr)}}
+@media(min-width:1024px){.items:hover .item{opacity:.5}.items:hover .item:hover{opacity:1}}
+.item::before{content:"";position:absolute;inset:-16px -24px 32px;border-radius:6px;transition:background .2s,box-shadow .2s;z-index:0}
+@media(min-width:1024px){.item:hover::before{background:rgba(30,41,59,.5);box-shadow:inset 0 1px 0 0 rgba(148,163,184,.1);backdrop-filter:blur(2px)}}
+.item>*{position:relative;z-index:1}
+.when{margin-top:4px;font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--s500)}
+@media(min-width:640px){.when{grid-column:span 2}.body{grid-column:span 6}}
+.ttl{font-weight:500;line-height:1.35;color:var(--s200)}
+.ttl a{display:inline-flex;align-items:baseline}
+.item:hover .ttl,.item:focus-within .ttl{color:var(--accent)}
+.ttl .ar{width:14px;height:14px;margin-left:6px;flex:none;align-self:center;transition:transform .2s;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.item:hover .ttl .ar,.item:focus-within .ttl .ar{transform:translate(4px,-4px)}
+.stretch::after{content:"";position:absolute;inset:-16px -24px 32px;z-index:2;border-radius:6px}
+.desc{margin-top:8px;font-size:.875rem;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips li{border-radius:999px;background:var(--chip);padding:4px 12px;font-size:.75rem;font-weight:500;line-height:1.25;color:var(--accent)}
+.thumb{display:block;width:100%;max-width:200px;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:4px;border:2px solid rgba(226,232,240,.1);transition:border-color .2s;background:#1e293b;margin-top:4px}
+.item:hover .thumb{border-color:rgba(226,232,240,.3)}
+@media(min-width:640px){.proj .thumb{grid-column:span 2}}
+@media(max-width:639px){.proj .thumb{order:-1}}
+.sub{margin:16px 0 32px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--s500)}
+.arch{display:inline-flex;align-items:center;margin-top:16px;font-weight:600;color:var(--s200)}
+.arch svg{width:16px;height:16px;margin-left:8px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.arch:hover,.arch:focus-visible{color:var(--accent)}
+.arch:hover svg{transform:translateX(8px)}
+.arch span{position:relative}
+.arch span::after{content:"";position:absolute;left:0;bottom:-2px;height:1px;width:0;background:var(--accent);transition:width .25s}
+.arch:hover span::after{width:100%}
+footer{max-width:28rem;padding-bottom:64px;font-size:.875rem;color:var(--s500)}
+footer a{font-weight:500;color:var(--s400)}
+footer a:hover{color:var(--accent)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.tsx"></script>
-</body>
+<a class="skip" href="#content">Saltar al contenido</a>
+<div class="spot" id="spot" aria-hidden="true"></div>
+<div class="wrap">
+<header>
+  <div>
+    <h1><a href="/">Steven Jocz</a></h1>
+    <h2 class="role">Desarrollador de Software</h2>
+    <p class="tag">Creo aplicaciones web y de escritorio eficientes y escalables, con atención a la calidad del código.</p>
+    <nav class="side" aria-label="Secciones">
+      <ul>
+        <li><a href="#sobre" class="on"><span class="bar"></span>Sobre mí</a></li>
+        <li><a href="#experiencia"><span class="bar"></span>Experiencia</a></li>
+        <li><a href="#tecnologias"><span class="bar"></span>Tecnologías</a></li>
+        <li><a href="#proyectos"><span class="bar"></span>Proyectos</a></li>
+      </ul>
+    </nav>
+  </div>
+  <ul class="social" aria-label="Enlaces">
+    <li><a href="https://github.com/StevenJocz" target="_blank" rel="noopener noreferrer" aria-label="GitHub (se abre en una pestaña nueva)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.77.12 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></a></li>
+    <li><a href="mailto:steven-jocz@hotmail.com" aria-label="Escribirme un correo" title="steven-jocz@hotmail.com"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 7l9 6.5L21 7"/></svg></a></li>
+    <li><a href="https://antopia.org" target="_blank" rel="noopener noreferrer" aria-label="antopia.org (se abre en una pestaña nueva)" title="antopia.org"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3.2 3 15.8 0 19M12 2.5c-3 3.2-3 15.8 0 19"/></svg></a></li>
+  </ul>
+</header>
 
+<main id="content">
+  <section id="sobre" aria-label="Sobre mí" class="about">
+    <h2 class="sh">Sobre mí</h2>
+    <p>Hola, soy Steven y me gusta construir cosas. Soy desarrollador de software en Medellín, Colombia, con más de seis años diseñando, desarrollando y manteniendo aplicaciones web y de escritorio, siempre con foco en soluciones eficientes y escalables.</p>
+    <p>Me importa la calidad del código, las buenas prácticas y el rendimiento. Mi día a día pasa por <b>ASP.NET Core 7</b>, <b>React</b>, <b>Next.js</b>, <b>React Native</b> y <b>SQL Server / PostgreSQL</b>, y trabajo con <b>inteligencia artificial y agentes de IA</b>. Versiono y entrego con <b>Git, GitLab y GitHub</b>, <b>Docker</b> y despliegue continuo. Me gusta capturar y entender los requerimientos, ser el puente entre clientes y equipo, y tomar decisiones técnicas y de arquitectura que aporten valor real.</p>
+    <p>Últimamente he trabajado en plataformas de radio en línea como <a class="lnk" href="https://stereoface.online/" target="_blank" rel="noopener noreferrer">StereoFace</a>, y también construyo mis propios proyectos en <a class="lnk" href="https://antopia.org" target="_blank" rel="noopener noreferrer">antopia.org</a>. Todo mi código está en <a class="lnk" href="https://github.com/StevenJocz" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
+  </section>
+
+  <section id="experiencia" aria-label="Experiencia">
+    <h2 class="sh">Experiencia</h2>
+    <ol class="items" id="exp"></ol>
+    <h3 class="sub">Educación</h3>
+    <ol class="items" id="edu"></ol>
+  </section>
+
+  <section id="tecnologias" aria-label="Tecnologías">
+    <h2 class="sh">Tecnologías</h2>
+    <ol class="items" id="tech"></ol>
+  </section>
+
+  <section id="proyectos" aria-label="Proyectos">
+    <h2 class="sh">Proyectos</h2>
+    <ul class="items" id="projs"></ul>
+    <a class="arch" href="https://github.com/StevenJocz?tab=repositories" target="_blank" rel="noopener noreferrer"><span>Ver todos mis repositorios</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </section>
+
+  <footer>
+    <p>Diseño simple. Escrito a mano en HTML y CSS, con la tipografía Inter. Hecho en Medellín.</p>
+  </footer>
+</main>
+</div>
+
+<script>
+const arrow='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+const TECH=[
+ {w:"90%",t:"React, Next.js y React Native",u:"https://github.com/StevenJocz?tab=repositories",d:"Interfaces rápidas y componentes reutilizables para la web con React y Next.js, y aplicaciones móviles con React Native.",c:["React","Next.js","React Native","Componentes"]},
+ {w:"85%",t:"JavaScript, HTML y CSS",u:"https://github.com/StevenJocz?tab=repositories&language=javascript",d:"La base de todo: estructura limpia, código claro y diseños que se ven bien en cualquier pantalla.",c:["JavaScript","HTML","CSS","Responsive"]},
+ {w:"80%",t:"ASP.NET Core y .NET 6 / 7",u:"https://github.com/StevenJocz/PruebaQ10",d:"Aplicaciones y APIs con arquitectura limpia, calidad, escalabilidad y buen rendimiento.",c:["ASP.NET","C#",".NET Core","APIs"]},
+ {w:"80% · 70%",t:"SQL Server y PostgreSQL",u:"https://github.com/StevenJocz/picocriollo",d:"Bases de datos bien diseñadas y consultas eficientes, para que la información esté segura y ordenada.",c:["SQL Server","PostgreSQL","Modelado"]},
+ {w:"70%",t:"Docker",u:"https://github.com/StevenJocz?tab=repositories",d:"Contenedores para que las aplicaciones corran igual en desarrollo y en producción.",c:["Docker","Despliegue"]},
+ {w:"DevOps",t:"Git, GitLab, GitHub y CI/CD",u:"https://github.com/StevenJocz",d:"Control de versiones y trabajo en equipo con GitLab y GitHub, con integración y despliegue continuo para entregar cambios de forma rápida y segura.",c:["Git","GitLab","GitHub","CI/CD","Despliegue continuo"]},
+ {w:"IA",t:"Inteligencia artificial y agentes de IA",u:"https://github.com/StevenJocz?tab=repositories",d:"Integro modelos de IA en las aplicaciones y construyo agentes que automatizan tareas y ayudan a tomar decisiones.",c:["IA","Agentes de IA","Automatización","Integración de modelos"]},
+ {w:"En aprendizaje",t:"Node.js y Linux",u:"https://github.com/StevenJocz?tab=repositories",d:"Lo que sigo explorando para ampliar lo que puedo construir y cómo lo despliego.",c:["Node.js","Linux"]}
+];
+const EXP=[
+ {w:"2021 — Actual",t:"Desarrollador de Software",d:"Captura y análisis de requerimientos, como enlace entre clientes y el equipo de desarrollo. Liderazgo técnico y desarrollo activo de aplicaciones web, incluida la definición de arquitectura y decisiones técnicas. Optimización y mejora continua de aplicaciones existentes bajo metodologías ágiles.",c:["ASP.NET Core 7","React","Next.js","React Native","SQL Server","PostgreSQL","Agentes de IA","Docker","GitLab","GitHub","CI/CD"]}
+];
+const EDU=[
+ {w:"2026",t:"Técnico en Desarrollo de Software · SENA",d:"Actualmente en formación.",c:[]},
+ {w:"2020",t:"Tecnología en Desarrollo de Aplicaciones para Dispositivos Móviles · ITM",d:"Graduado.",c:[]}
+];
+const plain=x=>`<li class="item"><div class="when">${x.w}</div><div class="body"><h3 class="ttl"><span>${x.t}</span></h3><p class="desc">${x.d}</p>${x.c.length?chips(x.c):''}</div></li>`;
+const PROJ=[
+ {t:"StereoFace",u:"https://stereoface.online/",img:"shots/stereoface.jpg",d:"Plataforma de radio en línea con música, cultura y noticias, reproductor en vivo y programación.",c:["Radio web","Noticias","Streaming"]},
+ {t:"Sopetrán Stereo",u:"https://sopetranstereo.stereoface.online/",img:"shots/sopetran.jpg",d:"Sitio de la emisora de Sopetrán con transmisión en vivo, noticias del municipio y programación.",c:["TypeScript","Radio web","Noticias"]},
+ {t:"Hola Estéreo",u:"https://holaestereo.stereoface.online/",img:"shots/hola.jpg",d:"Sitio de la emisora Hola Estéreo 106.7 FM, con reproductor en vivo y una identidad alegre y popular.",c:["TypeScript","Radio web","Streaming"]},
+ {t:"Pixel Office",u:"https://office.stereoface.online/",img:"shots/office.jpg",d:"Aplicación web con acceso por cuenta y una oficina virtual de estilo pixel art.",c:["Aplicación web","Autenticación"]},
+ {t:"Congreso UNAC 2025",u:"https://congreso.unac.edu.co/",img:"shots/congreso.jpg",d:"Sitio del congreso científico de universidades adventistas latinoamericanas, con programa, memorias y recursos.",c:["Sitio de evento","Bilingüe"]}
+];
+const chips=a=>`<ul class="chips" aria-label="Tecnologías">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+document.getElementById('exp').innerHTML=EXP.map(plain).join('');document.getElementById('edu').innerHTML=EDU.map(plain).join('');
+document.getElementById('tech').innerHTML=TECH.map(x=>`<li class="item"><div class="when">${x.w}</div><div class="body"><h3 class="ttl"><a class="stretch" href="${x.u}" target="_blank" rel="noopener noreferrer"><span>${x.t}</span>${arrow}</a></h3><p class="desc">${x.d}</p>${chips(x.c)}</div></li>`).join('');
+document.getElementById('projs').innerHTML=PROJ.map(x=>`<li class="item proj"><img class="thumb" src="${x.img}" alt="Captura de ${x.t}" width="200" height="125" loading="lazy"><div class="body"><h3 class="ttl"><a class="stretch" href="${x.u}" target="_blank" rel="noopener noreferrer" aria-label="${x.t} (se abre en una pestaña nueva)"><span>${x.t}</span>${arrow}</a></h3><p class="desc">${x.d}</p>${chips(x.c)}</div></li>`).join('');
+
+/* spotlight */
+const spot=document.getElementById('spot');
+if(matchMedia('(hover:hover)').matches){
+  const set=(x,y)=>spot.style.background=`radial-gradient(600px at ${x}px ${y}px, rgba(29,78,216,.15), transparent 80%)`;
+  set(innerWidth*.3,innerHeight*.3);
+  addEventListener('pointermove',e=>set(e.clientX,e.clientY),{passive:true});
+}
+/* active nav */
+const links=[...document.querySelectorAll('nav.side a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+function active(){let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)cur=i});
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs.length-1;
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
+addEventListener('scroll',active,{passive:true});addEventListener('resize',active);active();
+</script>
+</body>
 </html>

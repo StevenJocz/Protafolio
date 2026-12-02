@@ -1,30 +1,17 @@
-# React + TypeScript + Vite
+# Portafolio — Steven Jocz
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Sitio estático (HTML + CSS + JS) servido con nginx en Docker.
+Publicado en https://portafolio.stereoface.online
 
-Currently, two official plugins are available:
+## Despliegue continuo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Cada push a `main` ejecuta `.github/workflows/deploy.yml` en un runner propio
+(label `portafolio`) que corre `deploy/update.sh` en el servidor:
+`git merge --ff-only`, `docker compose up -d --build` y espera a que el
+contenedor `portafolio-web` quede `healthy`.
 
-## Expanding the ESLint configuration
+- Contenedor: `portafolio-web`
+- Puerto: `127.0.0.1:3320` (nginx interno, puerto 80)
+- Red: `backend` (Nginx Proxy Manager lo alcanza como `portafolio-web:80`)
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json', './tsconfig.app.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
-```
-
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+`Hoja_de_Vida_Steven_Espinal.pdf` es la hoja de vida (no se sirve en el sitio).
